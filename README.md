@@ -1,19 +1,25 @@
 # ParufixKI-Token.sol
 PARUFYX – ERC20-Governance-Token (ERC20Votes) mit Timelock-Governor auf Basis von OpenZeppelin v5
-// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+ParufixKI-Token.sol
+├── README.md                  (Hauptseite, kurz)
+├── contracts
+├── reference
+└── docs
+    └── SICHERHEIT.md          (ausführliche Sicherheitsanalyse)
+    # PARUFYX KI Token (KIT)
 
-/// @notice Lamport-Einmalsignatur + Merkle-Beweis (hash-basiert, quantenresistent).
-struct PQSig {
-    uint32 index;
-    bytes32[256] revealed;
-    bytes32[256] other;
-    bytes32[] proof;
-}
+Nutzungs-Token auf der BNB Smart Chain: Zugang und Bezahlung für KI-Dienste
+und für Lizenzen des quantensicheren PQGuard-Moduls. Feste Menge, kein Nachmint,
+keine Rendite.
 
-interface IPQGuardHub {
-    function registerProject(bytes32 root) external;
-    function verifyAndConsume(bytes32 actionHash, PQSig calldata sig) external;
-    function rotateRoot(bytes32 newRoot, PQSig calldata sig) external;
-    function hasValidLicense(address project) external view returns (bool);
-}
+## Aufbau
+- contracts/KIToken.sol: der Token (KIT)
+- contracts/PQGuardHub.sol: Hub mit Lizenzen und Post-Quanten-Signaturprüfung
+- contracts/PQGuarded.sol: Basis-Contract für Projekte
+- contracts/ExampleGuarded.sol: Beispiel
+- contracts/IPQGuardHub.sol: Interface
+- reference/: Python-Werkzeuge für Schlüssel und Signaturen
+- docs/SICHERHEIT.md: Sicherheitsanalyse und Restrisiken
+
+## Status
+Prototyp, nicht auditiert. Nicht mit echtem Geld verwenden.
