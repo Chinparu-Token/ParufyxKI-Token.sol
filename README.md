@@ -1,4 +1,4 @@
-# ParufyxI-Token.sol
+# ParufyxKI-Token.sol
 
 Nutzungs-Token für KI-Dienste und quantensichere Lizenzen auf der BNB Smart Chain.
 
